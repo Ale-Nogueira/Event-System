@@ -1,0 +1,109 @@
+import java.util.Scanner;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+
+public class Main {
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        SistemaEventos sistema = new SistemaEventos();
+
+        int opcao = 0;
+        do {
+            System.out.println("\n=== Sistema de Eventos ===");
+            System.out.println("1 - Cadastrar usuário");
+            System.out.println("2 - Cadastrar evento");
+            System.out.println("3 - Listar eventos");
+            System.out.println("4 - Listar usuários");
+            System.out.println("0 - Sair");
+            System.out.print("Escolha uma opção: ");
+
+            // protege contra entradas não numéricas
+            if (!scanner.hasNextInt()) {
+                System.out.println("Opção inválida. Digite um número.");
+                scanner.nextLine();
+                continue;
+            }
+            opcao = scanner.nextInt();
+            scanner.nextLine(); // limpar \n remanescente
+
+            switch (opcao) {
+                case 1 -> cadastrarUsuario(scanner, sistema);
+                case 2 -> cadastrarEvento(scanner, sistema);
+                case 3 -> sistema.listarEventos();
+                case 4 -> sistema.listarUsuarios();
+                case 0 -> System.out.println("Saindo do sistema...");
+                default -> System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
+
+        scanner.close();
+    }
+
+    private static void cadastrarUsuario(Scanner scanner, SistemaEventos sistema) {
+        System.out.print("Nome do usuário: ");
+        String nome = scanner.nextLine();
+
+        System.out.print("Email do usuário: ");
+        String email = scanner.nextLine();
+
+        Integer idade = null;
+        while (idade == null) {
+            System.out.print("Idade do usuário (número): ");
+            String idadeStr = scanner.nextLine();
+            try {
+                idade = Integer.parseInt(idadeStr);
+            } catch (NumberFormatException e) {
+                System.out.println("Idade inválida. Tente novamente.");
+            }
+        }
+
+        Usuario usuario = new Usuario(nome, email, idade);
+        sistema.cadastrarUsuario(usuario);
+    }
+
+    private static void cadastrarEvento(Scanner scanner, SistemaEventos sistema) {
+        System.out.print("Nome do evento: ");
+        String nomeEvento = scanner.nextLine();
+
+        System.out.print("Endereço: ");
+        String endereco = scanner.nextLine();
+
+        // escolher categoria a partir do enum
+        System.out.println("Categorias disponíveis:");
+        for (CategoriaEvento c : CategoriaEvento.values()) {
+            System.out.println(" - " + c);
+        }
+
+        CategoriaEvento categoria = null;
+        while (categoria == null) {
+            System.out.print("Categoria (digite exatamente um dos nomes acima): ");
+            String catStr = scanner.nextLine().trim().toUpperCase();
+            try {
+                categoria = CategoriaEvento.valueOf(catStr);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Categoria inválida. Tente novamente.");
+            }
+        }
+
+        // data/hora no padrão yyyy-MM-dd HH:mm
+        LocalDateTime horario = null;
+        while (horario == null) {
+            System.out.print("Horário (yyyy-MM-dd HH:mm): ");
+            String horarioStr = scanner.nextLine().trim();
+            try {
+                horario = LocalDateTime.parse(horarioStr, FORMATTER);
+            } catch (DateTimeParseException e) {
+                System.out.println("Formato de data/hora inválido. Exemplo: 2025-08-20 19:00");
+            }
+        }
+
+        System.out.print("Descrição: ");
+        String descricao = scanner.nextLine();
+
+        Evento evento = new Evento(nomeEvento, endereco, categoria, horario, descricao);
+        sistema.cadastrarEvento(evento);
+    }
+}
