@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Evento {
     private String nome;
@@ -39,8 +40,11 @@ public class Evento {
 
     @Override
     public String toString() {
-        return "[" + categoria + "] " + nome + " - " + descricao + 
-               "\nEndereço: " + endereco + 
-               "\nData/Horário: " + horario + "\n";
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    return "Evento: " + nome +
+           " | Endereço: " + endereco +
+           " | Categoria: " + categoria +
+           " | Data/Horário: " + horario.format(formatter) +
+           " | Descrição: " + descricao;
     }
 }

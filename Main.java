@@ -17,23 +17,26 @@ public class Main {
             System.out.println("2 - Cadastrar evento");
             System.out.println("3 - Listar eventos");
             System.out.println("4 - Listar usuários");
+            System.out.println("5 - Confirmar participação em evento");
+            System.out.println("6 - Listar eventos confirmados de um usuário");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
-            // protege contra entradas não numéricas
             if (!scanner.hasNextInt()) {
                 System.out.println("Opção inválida. Digite um número.");
                 scanner.nextLine();
                 continue;
             }
             opcao = scanner.nextInt();
-            scanner.nextLine(); // limpar \n remanescente
+            scanner.nextLine();
 
             switch (opcao) {
                 case 1 -> cadastrarUsuario(scanner, sistema);
                 case 2 -> cadastrarEvento(scanner, sistema);
                 case 3 -> sistema.listarEventos();
                 case 4 -> sistema.listarUsuarios();
+                case 5 -> confirmarParticipacao(scanner, sistema);
+                case 6 -> listarEventosConfirmados(scanner, sistema);
                 case 0 -> System.out.println("Saindo do sistema...");
                 default -> System.out.println("Opção inválida!");
             }
@@ -56,7 +59,7 @@ public class Main {
             try {
                 idade = Integer.parseInt(idadeStr);
             } catch (NumberFormatException e) {
-                System.out.println("Idade inválida. Tente novamente.");
+                System.out.println("Idade inválida. Digite apenas números.");
             }
         }
 
@@ -71,7 +74,6 @@ public class Main {
         System.out.print("Endereço: ");
         String endereco = scanner.nextLine();
 
-        // escolher categoria a partir do enum
         System.out.println("Categorias disponíveis:");
         for (CategoriaEvento c : CategoriaEvento.values()) {
             System.out.println(" - " + c);
@@ -88,7 +90,6 @@ public class Main {
             }
         }
 
-        // data/hora no padrão yyyy-MM-dd HH:mm
         LocalDateTime horario = null;
         while (horario == null) {
             System.out.print("Horário (yyyy-MM-dd HH:mm): ");
@@ -105,5 +106,24 @@ public class Main {
 
         Evento evento = new Evento(nomeEvento, endereco, categoria, horario, descricao);
         sistema.cadastrarEvento(evento);
+    }
+
+    // 🔹 Confirmar participação
+    private static void confirmarParticipacao(Scanner scanner, SistemaEventos sistema) {
+        System.out.print("Email do usuário: ");
+        String email = scanner.nextLine();
+
+        System.out.print("Nome do evento: ");
+        String nomeEvento = scanner.nextLine();
+
+        sistema.confirmarParticipacao(email, nomeEvento);
+    }
+
+    // 🔹 Listar eventos confirmados de um usuário
+    private static void listarEventosConfirmados(Scanner scanner, SistemaEventos sistema) {
+        System.out.print("Email do usuário: ");
+        String email = scanner.nextLine();
+
+        sistema.listarEventosConfirmados(email);
     }
 }

@@ -2,44 +2,117 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SistemaEventos {
-    private List<Usuario> usuarios = new ArrayList<>();
-    private List<Evento> eventos = new ArrayList<>();
-    // Vamos usar esta depois para participação/cancelamento:
-    private List<Evento> eventosConfirmados = new ArrayList<>();
+    private List<Usuario> usuarios;
+    private List<Evento> eventos;
+
+    public SistemaEventos() {
+        this.usuarios = new ArrayList<>();
+        this.eventos = new ArrayList<>();
+    }
 
     // Cadastrar usuário
     public void cadastrarUsuario(Usuario usuario) {
-        usuarios.add(usuario);
-        System.out.println("Usuário cadastrado: " + usuario.getNome());
-    }
-
-    // Listar usuários
-    public void listarUsuarios() {
-        if (usuarios.isEmpty()) {
-            System.out.println("Nenhum usuário cadastrado.");
-        } else {
-            System.out.println("=== Usuários Cadastrados ===");
-            for (Usuario u : usuarios) {
-                System.out.println(u);
+        for (Usuario u : usuarios) {
+            if (u.getEmail().equalsIgnoreCase(usuario.getEmail())) {
+                System.out.println("Usuário com este email já está cadastrado!");
+                return;
             }
         }
+        usuarios.add(usuario);
+        System.out.println("Usuário cadastrado com sucesso!");
     }
 
     // Cadastrar evento
     public void cadastrarEvento(Evento evento) {
+        for (Evento e : eventos) {
+            if (e.getNome().equalsIgnoreCase(evento.getNome())) {
+                System.out.println("Já existe um evento com esse nome!");
+                return;
+            }
+        }
         eventos.add(evento);
-        System.out.println("Evento cadastrado: " + evento.getNome());
+        System.out.println("Evento cadastrado com sucesso!");
     }
 
     // Listar eventos
     public void listarEventos() {
         if (eventos.isEmpty()) {
             System.out.println("Nenhum evento cadastrado.");
-        } else {
-            System.out.println("=== Eventos Cadastrados ===");
-            for (Evento e : eventos) {
-                System.out.println(e); // usa o toString() de Evento
+            return;
+        }
+        System.out.println("\n--- Lista de Eventos ---");
+        for (Evento e : eventos) {
+            System.out.println(e);
+        }
+    }
+
+    // Listar usuários
+    public void listarUsuarios() {
+        if (usuarios.isEmpty()) {
+            System.out.println("Nenhum usuário cadastrado.");
+            return;
+        }
+        System.out.println("\n--- Lista de Usuários ---");
+        for (Usuario u : usuarios) {
+            System.out.println(u);
+        }
+    }
+
+    // 🔹 Confirmar participação
+    public void confirmarParticipacao(String email, String nomeEvento) {
+        Usuario usuario = buscarUsuarioPorEmail(email);
+        Evento evento = buscarEventoPorNome(nomeEvento);
+
+        if (usuario == null) {
+            System.out.println("Usuário não encontrado!");
+            return;
+        }
+        if (evento == null) {
+            System.out.println("Evento não encontrado!");
+            return;
+        }
+
+        usuario.confirmarEvento(evento);
+        System.out.println("Participação confirmada com sucesso!");
+    }
+
+    // 🔹 Listar eventos confirmados de um usuário
+    public void listarEventosConfirmados(String email) {
+        Usuario usuario = buscarUsuarioPorEmail(email);
+
+        if (usuario == null) {
+            System.out.println("Usuário não encontrado!");
+            return;
+        }
+
+        List<Evento> eventosConfirmados = usuario.getEventosConfirmados();
+        if (eventosConfirmados.isEmpty()) {
+            System.out.println("O usuário ainda não confirmou participação em nenhum evento.");
+            return;
+        }
+
+        System.out.println("\n--- Eventos confirmados de " + usuario.getNome() + " ---");
+        for (Evento e : eventosConfirmados) {
+            System.out.println(e);
+        }
+    }
+
+    // 🔹 Métodos auxiliares
+    private Usuario buscarUsuarioPorEmail(String email) {
+        for (Usuario u : usuarios) {
+            if (u.getEmail().equalsIgnoreCase(email)) {
+                return u;
             }
         }
+        return null;
+    }
+
+    private Evento buscarEventoPorNome(String nome) {
+        for (Evento e : eventos) {
+            if (e.getNome().equalsIgnoreCase(nome)) {
+                return e;
+            }
+        }
+        return null;
     }
 }
