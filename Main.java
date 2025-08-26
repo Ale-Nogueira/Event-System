@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -127,9 +128,10 @@ public class Main {
             scanner.nextLine();
             return;
         }
-
-        int indiceEvento = scanner.nextInt();
+        
+        int escolha = scanner.nextInt();
         scanner.nextLine();
+        int indiceEvento = escolha - 1;
 
         sistema.confirmarParticipacao(email, indiceEvento);
     }
@@ -147,18 +149,34 @@ public class Main {
         System.out.print("Email do usuário: ");
         String email = scanner.nextLine();
 
-        sistema.listarEventos();
-        System.out.print("Digite o número do evento para cancelar participação: ");
+        // Lista apenas os eventos confirmados do usuário
+        Usuario usuario = sistema.buscarUsuarioPorEmail(email);
+        if (usuario == null) {
+            System.out.println("Usuário não encontrado!");
+            return;
+        }
 
+        List<Evento> confirmados = usuario.getEventosConfirmados();
+        if (confirmados.isEmpty()) {
+            System.out.println("O usuário não está inscrito em nenhum evento.");
+            return;
+        }
+
+        System.out.println("Eventos confirmados do usuário:");
+        for (int i = 0; i < confirmados.size(); i++) {
+            System.out.println((i + 1) + " - " + confirmados.get(i));
+        }
+
+        System.out.print("Digite o número do evento para cancelar participação: ");
         if (!scanner.hasNextInt()) {
             System.out.println("Número inválido.");
             scanner.nextLine();
             return;
         }
 
-        int indiceEvento = scanner.nextInt();
+        int numero = scanner.nextInt();
         scanner.nextLine();
-
-        sistema.cancelarParticipacao(email, indiceEvento);
+        sistema.cancelarParticipacao(email, numero); // método ajusta índice internamente
     }
+
 }

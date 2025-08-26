@@ -127,7 +127,7 @@ public class SistemaEventos implements Serializable {
     }
 
     // 🔹 Cancelar participação em evento pelo índice
-    public void cancelarParticipacao(String email, int indiceEvento) {
+    public void cancelarParticipacao(String email, int numeroEvento) {
         Usuario usuario = buscarUsuarioPorEmail(email);
         if (usuario == null) {
             System.out.println("Usuário não encontrado!");
@@ -140,6 +140,7 @@ public class SistemaEventos implements Serializable {
             return;
         }
 
+        int indiceEvento = numeroEvento - 1; // ajuste: usuário vê 1, lista usa índice 0
         if (indiceEvento < 0 || indiceEvento >= confirmados.size()) {
             System.out.println("Evento inválido!");
             return;
@@ -148,12 +149,12 @@ public class SistemaEventos implements Serializable {
         Evento evento = confirmados.get(indiceEvento);
         usuario.getEventosConfirmados().remove(evento);
         evento.getParticipantes().remove(usuario);
-
         System.out.println("✅ Participação cancelada com sucesso!");
     }
 
+
     // 🔹 Métodos auxiliares
-    private Usuario buscarUsuarioPorEmail(String email) {
+    public Usuario buscarUsuarioPorEmail(String email) {
         for (Usuario u : usuarios) {
             if (u.getEmail().equalsIgnoreCase(email)) {
                 return u;
