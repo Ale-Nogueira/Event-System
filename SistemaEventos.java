@@ -1,7 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.io.*;
+import java.util.*;
 
-public class SistemaEventos {
+public class SistemaEventos implements Serializable {
+    private static final long serialVersionUID = 1L;
     private List<Usuario> usuarios;
     private List<Evento> eventos;
 
@@ -10,6 +13,25 @@ public class SistemaEventos {
         this.eventos = new ArrayList<>();
     }
 
+
+    public void salvarDados(String caminhoArquivo) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(caminhoArquivo))) {
+            oos.writeObject(this); // salva o próprio SistemaEventos
+            System.out.println("✅ Dados salvos com sucesso!");
+        } catch (IOException e) {
+            System.out.println("❌ Erro ao salvar dados: " + e.getMessage());
+        }
+    }
+
+    public static SistemaEventos carregarDados(String caminhoArquivo) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(caminhoArquivo))) {
+            return (SistemaEventos) ois.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("⚠ Nenhum dado encontrado, iniciando novo sistema.");
+            return new SistemaEventos(); // se não existir arquivo, cria novo
+        }
+    }
+    
     // Cadastrar usuário
     public void cadastrarUsuario(Usuario usuario) {
         for (Usuario u : usuarios) {

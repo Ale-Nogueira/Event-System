@@ -1,7 +1,9 @@
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.io.Serializable;
 
-public class Evento {
+public class Evento implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String nome;
     private String endereco;
     private CategoriaEvento categoria;

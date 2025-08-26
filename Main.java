@@ -8,7 +8,8 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        SistemaEventos sistema = new SistemaEventos();
+        String arquivo = "eventos.data";
+        SistemaEventos sistema = SistemaEventos.carregarDados(arquivo);
 
         int opcao = 0;
         do {
@@ -37,7 +38,10 @@ public class Main {
                 case 4 -> sistema.listarUsuarios();
                 case 5 -> confirmarParticipacao(scanner, sistema);
                 case 6 -> listarEventosConfirmados(scanner, sistema);
-                case 0 -> System.out.println("Saindo do sistema...");
+                case 0 -> {
+                    System.out.println("Saindo e salvando dados...");
+                    sistema.salvarDados(arquivo);
+                }
                 default -> System.out.println("Opção inválida!");
             }
         } while (opcao != 0);
