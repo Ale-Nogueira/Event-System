@@ -20,6 +20,7 @@ public class Main {
             System.out.println("4 - Listar usuários");
             System.out.println("5 - Confirmar participação em evento");
             System.out.println("6 - Listar eventos confirmados de um usuário");
+            System.out.println("7 - Cancelar participação em evento");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -38,6 +39,7 @@ public class Main {
                 case 4 -> sistema.listarUsuarios();
                 case 5 -> confirmarParticipacao(scanner, sistema);
                 case 6 -> listarEventosConfirmados(scanner, sistema);
+                case 7 -> cancelarParticipacao(scanner, sistema);
                 case 0 -> {
                     System.out.println("Saindo e salvando dados...");
                     sistema.salvarDados(arquivo);
@@ -117,10 +119,19 @@ public class Main {
         System.out.print("Email do usuário: ");
         String email = scanner.nextLine();
 
-        System.out.print("Nome do evento: ");
-        String nomeEvento = scanner.nextLine();
+        sistema.listarEventos();
+        System.out.print("Digite o número do evento: ");
 
-        sistema.confirmarParticipacao(email, nomeEvento);
+        if (!scanner.hasNextInt()) {
+            System.out.println("Número inválido.");
+            scanner.nextLine();
+            return;
+        }
+
+        int indiceEvento = scanner.nextInt();
+        scanner.nextLine();
+
+        sistema.confirmarParticipacao(email, indiceEvento);
     }
 
     // 🔹 Listar eventos confirmados de um usuário
@@ -129,5 +140,25 @@ public class Main {
         String email = scanner.nextLine();
 
         sistema.listarEventosConfirmados(email);
+    }
+
+    // 🔹 Cancelar participação em evento
+    private static void cancelarParticipacao(Scanner scanner, SistemaEventos sistema) {
+        System.out.print("Email do usuário: ");
+        String email = scanner.nextLine();
+
+        sistema.listarEventos();
+        System.out.print("Digite o número do evento para cancelar participação: ");
+
+        if (!scanner.hasNextInt()) {
+            System.out.println("Número inválido.");
+            scanner.nextLine();
+            return;
+        }
+
+        int indiceEvento = scanner.nextInt();
+        scanner.nextLine();
+
+        sistema.cancelarParticipacao(email, indiceEvento);
     }
 }
