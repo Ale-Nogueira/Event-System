@@ -16,7 +16,6 @@ public class SistemaEventos implements Serializable {
         this.eventos = new ArrayList<>();
     }
 
-    // 🔹 Salvar dados em arquivo
     public void salvarDados(String caminhoArquivo) {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(caminhoArquivo))) {
             oos.writeObject(this);
@@ -26,7 +25,6 @@ public class SistemaEventos implements Serializable {
         }
     }
 
-    // 🔹 Carregar dados de arquivo
     public static SistemaEventos carregarDados(String caminhoArquivo) {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(caminhoArquivo))) {
             return (SistemaEventos) ois.readObject();
@@ -36,7 +34,6 @@ public class SistemaEventos implements Serializable {
         }
     }
 
-    // 🔹 Cadastrar usuário
     public void cadastrarUsuario(Usuario usuario) {
         for (Usuario u : usuarios) {
             if (u.getEmail().equalsIgnoreCase(usuario.getEmail())) {
@@ -48,7 +45,6 @@ public class SistemaEventos implements Serializable {
         System.out.println("Usuário cadastrado com sucesso!");
     }
 
-    // 🔹 Cadastrar evento
     public void cadastrarEvento(Evento evento) {
         for (Evento e : eventos) {
             if (e.getNome().equalsIgnoreCase(evento.getNome())) {
@@ -60,7 +56,6 @@ public class SistemaEventos implements Serializable {
         System.out.println("Evento cadastrado com sucesso!");
     }
 
-    // 🔹 Listar eventos
     public void listarEventos() {
         if (eventos.isEmpty()) {
             System.out.println("Nenhum evento cadastrado.");
@@ -75,7 +70,6 @@ public class SistemaEventos implements Serializable {
         }
     }
 
-    // 🔹 Listar usuários
     public void listarUsuarios() {
         if (usuarios.isEmpty()) {
             System.out.println("Nenhum usuário cadastrado.");
@@ -87,7 +81,6 @@ public class SistemaEventos implements Serializable {
         }
     }
 
-    // 🔹 Confirmar participação em evento pelo índice
     public void confirmarParticipacao(String email, int indiceEvento) {
         Usuario usuario = buscarUsuarioPorEmail(email);
         if (usuario == null) {
@@ -113,7 +106,6 @@ public class SistemaEventos implements Serializable {
         System.out.println("✅ Participação confirmada com sucesso!");
     }
 
-    // 🔹 Listar eventos confirmados de um usuário
     public void listarEventosConfirmados(String email) {
         Usuario usuario = buscarUsuarioPorEmail(email);
         if (usuario == null) {
@@ -133,7 +125,6 @@ public class SistemaEventos implements Serializable {
         }
     }
 
-    // 🔹 Cancelar participação em evento pelo índice
     public void cancelarParticipacao(String email, int numeroEvento) {
         Usuario usuario = buscarUsuarioPorEmail(email);
         if (usuario == null) {
@@ -147,7 +138,7 @@ public class SistemaEventos implements Serializable {
             return;
         }
 
-        int indiceEvento = numeroEvento - 1; // ajuste: usuário vê 1, lista usa índice 0
+        int indiceEvento = numeroEvento - 1; 
         if (indiceEvento < 0 || indiceEvento >= confirmados.size()) {
             System.out.println("Evento inválido!");
             return;
@@ -159,8 +150,6 @@ public class SistemaEventos implements Serializable {
         System.out.println("✅ Participação cancelada com sucesso!");
     }
 
-
-    // 🔹 Métodos auxiliares
     public Usuario buscarUsuarioPorEmail(String email) {
         for (Usuario u : usuarios) {
             if (u.getEmail().equalsIgnoreCase(email)) {

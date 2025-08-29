@@ -1,10 +1,12 @@
 package src.app;    
 
+import java.util.List;
+
 import java.util.Scanner;
-import app.service.SistemaEventos;
-import app.model.Usuario;
-import app.model.Evento;
-import app.model.CategoriaEvento;
+import src.app.model.service.SistemaEventos;
+import src.app.model.Usuario;
+import src.app.model.Evento;
+import src.app.model.CategoriaEvento;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -121,7 +123,6 @@ public class Main {
         sistema.cadastrarEvento(evento);
     }
 
-    // 🔹 Confirmar participação
     private static void confirmarParticipacao(Scanner scanner, SistemaEventos sistema) {
         System.out.print("Email do usuário: ");
         String email = scanner.nextLine();
@@ -142,7 +143,6 @@ public class Main {
         sistema.confirmarParticipacao(email, indiceEvento);
     }
 
-    // 🔹 Listar eventos confirmados de um usuário
     private static void listarEventosConfirmados(Scanner scanner, SistemaEventos sistema) {
         System.out.print("Email do usuário: ");
         String email = scanner.nextLine();
@@ -150,12 +150,10 @@ public class Main {
         sistema.listarEventosConfirmados(email);
     }
 
-    // 🔹 Cancelar participação em evento
     private static void cancelarParticipacao(Scanner scanner, SistemaEventos sistema) {
         System.out.print("Email do usuário: ");
         String email = scanner.nextLine();
 
-        // Lista apenas os eventos confirmados do usuário
         Usuario usuario = sistema.buscarUsuarioPorEmail(email);
         if (usuario == null) {
             System.out.println("Usuário não encontrado!");
